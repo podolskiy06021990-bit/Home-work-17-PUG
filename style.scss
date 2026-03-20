@@ -1,0 +1,66 @@
+// Переменные
+$background: #f9f9f9;
+$primary: #0a74da;
+$hover-color: #0849a3;
+$text-color: #333;
+
+// Примесь для кнопки
+@mixin button-style {
+  background-color: $primary;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: $hover-color;
+  }
+}
+
+// Стили для галереи
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+
+  .card {
+    background: $background;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .description {
+      margin: 10px 0;
+      color: $text-color;
+    }
+
+    .price {
+      color: $primary;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .button {
+      @include button-style;
+    }
+  }
+}

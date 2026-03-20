@@ -1,0 +1,25 @@
+- var products = [
+-   { name: 'Гантели', image: 'images/product1.jpg', description: 'Для силовых тренировок', price: 1999 },
+-   { name: 'Беговая дорожка', image: 'images/product2.jpg', description: 'Для кардио тренировок', price: 15999 },
+-   { name: 'Йога-мат', image: 'images/product3.jpg', description: 'Комфорт для йоги и пилатеса', price: 799 }
+- ]
+doctype html
+html(lang="ru")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Спортивные товары
+        link(rel="stylesheet", href="style.css")
+    body
+        header
+            h1 Галерея спортивных товаров
+
+        main
+            .gallery
+                each product in products
+                    .card
+                        img(src=product.image, alt=product.name)
+                        h2= product.name
+                        p.description= product.description
+                        p.price= `${product.price} ₽`
+                        button.btn Купить
